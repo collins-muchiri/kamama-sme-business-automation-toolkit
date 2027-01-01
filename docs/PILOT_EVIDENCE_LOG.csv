@@ -1,0 +1,5 @@
+pilot_id,indicator,definition,unit,baseline_window,baseline_n,baseline_value,followup_window,followup_n,followup_value,target,comparison_method,evidence_reference,release_sha,owner,outcome_status,limitations
+PILOT-001,Quote turnaround,Median minutes from complete enquiry to issued quote,minutes,,,,,,,,matched workflow cohort,,,,Not measured,
+PILOT-001,Follow-up coverage,Contacted eligible enquiries divided by eligible enquiries,percent,,,,,,,,same eligibility rule,,,,Not measured,
+PILOT-001,Collection ratio,Verified cash divided by invoiced value for matching cohort,percent,,,,,,,,same invoice cohort,,,,Not measured,
+PILOT-001,Stock discrepancy,Physical count less ledger balance per SKU,units,,,,,,,,same SKU and counting method,,,,Not measured,
