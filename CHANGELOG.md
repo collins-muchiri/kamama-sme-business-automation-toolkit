@@ -1,5 +1,10 @@
 # Changelog
 
+## Client showcase upgrade (v0.3.0 public demo)
+- Guided enquiry-to-cash walkthrough and preloaded fictional business.
+- Multiple independent enquiries, multi-line quotes, immutable issue/acceptance, invoice print, CSV, activity and per-item stock alerts.
+- Six-preset automated model tests and browser acceptance checks.
+
 ## 0.3.0 - pilot readiness
 - Owner-managed staff, organization settings and audit viewer; deactivation and password change revoke sessions.
 - Database-backed per-account login throttling; anonymous error messages.

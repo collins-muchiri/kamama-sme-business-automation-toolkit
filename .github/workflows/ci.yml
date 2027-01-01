@@ -60,4 +60,5 @@ jobs:
       - run: npm run seed:demo -- --industry=hardware
       - run: npm run build
       - run: npx playwright install --with-deps chromium
+      - run: node pages/browser.test.js
       - run: npm run test:e2e
