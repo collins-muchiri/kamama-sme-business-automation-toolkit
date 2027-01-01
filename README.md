@@ -2,9 +2,9 @@
 
 A Kenya-first, reusable, open-source SME workflow toolkit. One codebase for hardware, real estate, schools, distribution, professional services and retail. Configure a new organization instead of maintaining a client fork.
 
-**Release candidate v0.2.0:** local-first working MVP, not a certified accounting system or production SaaS. All outbound delivery is disabled. Do not enter real customer data until a client-specific security, privacy, backup and pilot review is complete.
+**Release candidate v0.3.0:** local-first pilot toolkit, not a certified accounting system or production SaaS. All outbound delivery is disabled. Do not enter real customer data until a client-specific security, privacy, backup and pilot review is complete.
 
-## What the MVP does
+## What the toolkit does
 
 - Authenticated organization workspace; server-side OWNER, SALES, INVENTORY and VIEWER checks.
 - Customer enquiry and pipeline with industry-specific detail, internal follow-up.
@@ -13,6 +13,8 @@ A Kenya-first, reusable, open-source SME workflow toolkit. One codebase for hard
 - Single-location stock ledger and low-stock reminders.
 - Overview showing invoiced amounts, cash received and outstanding balance separately.
 - Six versioned-in-code industry presets and idempotent fictional demo seeds.
+- Owner-managed staff roles and account deactivation, login throttling and password changes.
+- Tenant-scoped internal invoice PDFs and CSV reports; encrypted SQLite backup and restore. See the operations guide.
 
 ## Start locally (Windows, macOS or Linux)
 
@@ -45,6 +47,10 @@ SQLite uses Prisma-generated SQL and a transactional checksum ledger (Node's bui
 4. Record a verified partial payment. Compare cash and remaining balance.
 5. Receive stock then dispatch enough to cross the configured threshold.
 6. Review the internal follow-ups and management metrics.
+
+## Backups
+
+Set a unique BACKUP_PASSPHRASE of at least 20 characters in a private environment. Back up SQLite to a new file, restore to a separate new database and verify before replacing any live data. See [operations](docs/INSTALLATION.md).
 
 ## Build and tests
 
