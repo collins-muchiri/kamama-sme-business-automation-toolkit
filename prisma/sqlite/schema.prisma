@@ -1,0 +1,190 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+model Organization {
+  id String @id @default(uuid())
+  name String
+  industry String
+  currency String @default("KES")
+  timezone String @default("Africa/Nairobi")
+  taxBps Int @default(0)
+  demo Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  users Membership[]
+  customers Customer[]
+  enquiries Enquiry[]
+  items Item[]
+  quotes Quote[]
+  invoices Invoice[]
+  payments Payment[]
+  movements StockMovement[]
+  reminders Reminder[]
+  audits Audit[]
+}
+model User {
+  id String @id @default(uuid())
+  email String @unique
+  passwordHash String
+  memberships Membership[]
+  sessions Session[]
+}
+model Membership {
+  id String @id @default(uuid())
+  userId String
+  orgId String
+  role String
+  user User @relation(fields:[userId], references:[id])
+  org Organization @relation(fields:[orgId], references:[id])
+  @@unique([userId,orgId])
+}
+model Session {
+  tokenHash String @id
+  userId String
+  orgId String
+  expiresAt DateTime
+  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+}
+model Customer {
+  id String @id @default(uuid())
+  orgId String
+  name String
+  email String?
+  phone String?
+  createdAt DateTime @default(now())
+  org Organization @relation(fields:[orgId],references:[id])
+  enquiries Enquiry[]
+  quotes Quote[]
+  @@unique([orgId,id])
+}
+model Enquiry {
+  id String @id @default(uuid())
+  orgId String
+  customerId String
+  subject String
+  details String
+  source String
+  stage String @default("NEW")
+  extra String @default("{}")
+  nextActionAt DateTime
+  createdAt DateTime @default(now())
+  org Organization @relation(fields:[orgId],references:[id])
+  customer Customer @relation(fields:[orgId,customerId],references:[orgId,id])
+  quotes Quote[]
+  @@unique([orgId,id])
+}
+model Item {
+  id String @id @default(uuid())
+  orgId String
+  sku String
+  name String
+  unit String
+  price BigInt
+  tracked Boolean @default(false)
+  stock BigInt @default(0)
+  threshold BigInt @default(0)
+  org Organization @relation(fields:[orgId],references:[id])
+  movements StockMovement[]
+  @@unique([orgId,sku])
+  @@unique([orgId,id])
+}
+model Quote {
+  id String @id @default(uuid())
+  orgId String
+  customerId String
+  enquiryId String?
+  number String
+  status String @default("DRAFT")
+  currency String
+  validUntil DateTime
+  acceptanceEvidence String?
+  createdAt DateTime @default(now())
+  org Organization @relation(fields:[orgId],references:[id])
+  customer Customer @relation(fields:[orgId,customerId],references:[orgId,id])
+  enquiry Enquiry? @relation(fields:[orgId,enquiryId],references:[orgId,id])
+  lines QuoteLine[]
+  invoice Invoice?
+  @@unique([orgId,id])
+  @@unique([orgId,number])
+}
+model QuoteLine {
+  id String @id @default(uuid())
+  orgId String
+  quoteId String
+  description String
+  quantity BigInt
+  unitPrice BigInt
+  discountBps Int @default(0)
+  taxBps Int
+  quote Quote @relation(fields:[orgId,quoteId],references:[orgId,id],onDelete:Cascade)
+}
+model Invoice {
+  id String @id @default(uuid())
+  orgId String
+  quoteId String
+  number String
+  currency String
+  total BigInt
+  paid BigInt @default(0)
+  dueAt DateTime
+  issuedAt DateTime @default(now())
+  org Organization @relation(fields:[orgId],references:[id])
+  quote Quote @relation(fields:[orgId,quoteId],references:[orgId,id])
+  payments Payment[]
+  @@unique([orgId,quoteId])
+  @@unique([orgId,id])
+  @@unique([orgId,number])
+}
+model Payment {
+  id String @id @default(uuid())
+  orgId String
+  invoiceId String
+  amount BigInt
+  method String
+  reference String
+  reversedAt DateTime?
+  receivedAt DateTime @default(now())
+  org Organization @relation(fields:[orgId],references:[id])
+  invoice Invoice @relation(fields:[orgId,invoiceId],references:[orgId,id])
+  @@unique([orgId,reference])
+}
+model StockMovement {
+  id String @id @default(uuid())
+  orgId String
+  itemId String
+  quantity BigInt
+  reason String
+  reference String
+  createdAt DateTime @default(now())
+  org Organization @relation(fields:[orgId],references:[id])
+  item Item @relation(fields:[orgId,itemId],references:[orgId,id])
+  @@unique([orgId,reference])
+}
+model Reminder {
+  id String @id @default(uuid())
+  orgId String
+  key String
+  kind String
+  subjectId String
+  title String
+  dueAt DateTime
+  status String @default("OPEN")
+  createdAt DateTime @default(now())
+  org Organization @relation(fields:[orgId],references:[id])
+  @@unique([orgId,key])
+  @@index([orgId,status,dueAt])
+}
+model Audit {
+  id String @id @default(uuid())
+  orgId String
+  actorId String
+  action String
+  entityId String
+  createdAt DateTime @default(now())
+  org Organization @relation(fields:[orgId],references:[id])
+  @@index([orgId,createdAt])
+}
