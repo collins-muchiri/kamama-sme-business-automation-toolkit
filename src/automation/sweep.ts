@@ -1,5 +1,6 @@
 import { db } from "../db/client";
 export async function sweep(now=new Date()){
+ await db.loginThrottle.deleteMany({where:{windowUntil:{lte:now}}});
  const expired=await db.quote.findMany({where:{status:"SENT",validUntil:{lte:now}},select:{orgId:true,id:true}});
  for(const q of expired)await db.$transaction(async t=>{
  const changed=await t.quote.updateMany({where:{orgId:q.orgId,id:q.id,status:"SENT",validUntil:{lte:now}},data:{status:"EXPIRED"}});

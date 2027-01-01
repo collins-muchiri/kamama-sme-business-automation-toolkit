@@ -38,6 +38,7 @@ model Membership {
   userId String
   orgId String
   role String
+  active Boolean @default(true)
   user User @relation(fields:[userId], references:[id])
   org Organization @relation(fields:[orgId], references:[id])
   @@unique([userId,orgId])
@@ -187,4 +188,10 @@ model Audit {
   createdAt DateTime @default(now())
   org Organization @relation(fields:[orgId],references:[id])
   @@index([orgId,createdAt])
+}
+
+model LoginThrottle {
+  key String @id
+  attempts Int
+  windowUntil DateTime
 }
