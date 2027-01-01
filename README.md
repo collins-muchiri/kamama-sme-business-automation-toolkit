@@ -4,6 +4,14 @@ A Kenya-first, reusable, open-source SME workflow toolkit. One codebase for hard
 
 **Release candidate v0.3.0:** local-first pilot toolkit, not a certified accounting system or production SaaS. All outbound delivery is disabled. Do not enter real customer data until a client-specific security, privacy, backup and pilot review is complete.
 
+## Problem solved, approach and evidence
+
+**Problem:** disconnected enquiry, quotation, receivables and stock records make it difficult to trace a customer request from intake to collection. I designed one shared workflow with guarded transitions, immutable issued quote snapshots, payment reconciliation, stock movements and actionable internal reminders. Industry presets adapt the same foundation.
+
+**Demonstrated result (fictional hardware scenario):** KES 13,200 invoice, KES 6,600 sample receipt and KES 6,600 balance; a subsequent sample payment reconciles the balance to zero. Replenishment moves stock from 3 to 13 sheets and clears the stock alert. A second enquiry remains visible. Run `node --test pages/model.test.js` to reproduce, including all six industry presets.
+
+**How I track improvement:** [engineering case study and measurement protocol](docs/CASE_STUDY.md) and [blank pilot evidence log](docs/PILOT_EVIDENCE_LOG.csv). Actual client outcomes are **not yet measured**; no savings, sales increases or real payment collection are claimed.
+
 ## What the toolkit does
 
 - Authenticated organization workspace; server-side OWNER, SALES, INVENTORY and VIEWER checks.
