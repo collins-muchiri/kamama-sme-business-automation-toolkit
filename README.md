@@ -70,8 +70,10 @@ Local installations avoid cloud service fees. PostgreSQL is an optional deployme
 
 ## Public GitHub Pages demonstration
 
-The separate static demonstration in `pages/` is designed for prospective clients to explore the same core workflow with synthetic data: enquiry → quotation → accepted quote → invoice record → sample payment → stock alerts. It supports six industry presets, print-to-PDF and responsive layout. All state is temporary (in memory); it does not use the private application's database or send messages. Never enter real customer data. The private application still requires a Node.js runtime and database.
+The separate static demonstration in `pages/` is designed for prospective clients to explore the same core workflow with synthetic data: enquiry → quotation → accepted quote → invoice record → sample payment → stock alerts. It supports six industry presets, a guided click-through, multiple sample enquiries, itemised quotations, immutable issued prices, partial and full sample payments, stock movements, context-aware follow-ups, management totals, activity history, CSV export, and quotation/invoice print-to-PDF. Start with **Perform next step** or **Load sample business**. All state is temporary (in memory); it does not use the private application's database or send messages. Never enter real customer data. The private application still requires a Node.js runtime and database.
 
 [Open the public demo when Pages is enabled](https://collins-muchiri.github.io/kamama-sme-business-automation-toolkit/).
+
+For a structured five-minute demo and acceptance checklist, see [Client showcase guide](docs/CLIENT_SHOWCASE.md).
 
 For the repository owner: Settings → Pages → Build and deployment → Source → GitHub Actions. Run the **Deploy interactive demo to Pages** workflow from the Actions tab after enabling Pages. Only the four application files and .nojekyll are uploaded. No databases, credentials, environment files, or private application files are deployed.
