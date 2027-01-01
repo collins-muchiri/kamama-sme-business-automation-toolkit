@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.tsbuildinfo
+coverage/
+next-env.d.ts
+test-results/
+playwright-report/

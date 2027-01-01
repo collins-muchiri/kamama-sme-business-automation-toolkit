@@ -1,0 +1,9 @@
+# Security and MVP boundaries
+
+Do not expose the current MVP publicly or process real customer information until threat modelling and pilot review. Sessions use hashed random tokens, HTTP-only same-site cookies, expiry, scrypt password hashes, scoped server operations and composite organization relationships. Password reset, login rate limiting, MFA, invitation/admin-user UI, secure operational audit export, security penetration testing and privacy/legal checks are pending. Bootstrap creates one owner and one organization per installation; roles are enforced in service methods but user management is not yet shipped.
+
+Cash is recorded, not moved. Payment reversals retain an audit marker, not a separate general ledger journal. Quotes are frozen after sending; automated quote revision, fiscal invoices, credit notes, multi-currency exponent customization and eTIMS integration are not shipped. Invoice records use unique UUID-based human-readable references rather than statutory sequential numbers. Tax defaults are illustrative, not advice or certification.
+
+Stock uses one location per installation, no reservations or purchase ordering. Dispatch is manually recorded. Internal reminders are durable database records; external email/WhatsApp delivery, lease/outbox retries, public intake and spam controls are not shipped. Industry preset configuration is implemented in code and bootstrap settings; end-user schema editor and client branding uploads are later work. PDF is basic branded textual layout (ASCII fallback). Dashboard does not perform currency conversion. No automatic outreach. No real contact or client records in seeds or source.
+
+Report vulnerabilities privately to the repository owner. No credentials or actual customer data should appear in Git, logs, support screenshots or fixtures.
