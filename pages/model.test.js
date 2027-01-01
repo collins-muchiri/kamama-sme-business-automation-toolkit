@@ -1,0 +1,5 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {initial,presets,makeQuote,acceptQuote,issue,payment,move,reminders} from "./model.js";
+test("six industry presets load and quote-invoice-payment integrity",()=>{for(const [id,p] of Object.entries(presets)){const s=initial(id);s.quote=makeQuote(p.quantity,p.price,0);assert.throws(()=>issue(s));acceptQuote(s);issue(s);assert.equal(s.invoice.total,p.price*p.quantity*100);assert.throws(()=>issue(s));payment(s,1);assert.equal(s.invoice.paid,100);assert.throws(()=>payment(s,p.price*p.quantity+1));payment(s,(s.invoice.total-s.invoice.paid)/100);assert.equal(s.invoice.paid,s.invoice.total)}});
+test("stock alerts, negative stock rejected and service stock disabled",()=>{const s=initial("hardware");move(s,17,-1);assert.equal(s.stock,3);assert.ok(reminders(s).some(x=>x.startsWith("Low stock")));assert.throws(()=>move(s,4,-1));move(s,10,1);assert.ok(!reminders(s).some(x=>x.startsWith("Low stock")));assert.throws(()=>move(initial("services"),1,-1))});

@@ -61,3 +61,11 @@ Run integration tests **only** against a dedicated disposable test database: the
 ## Deployment and support
 
 Local installations avoid cloud service fees. PostgreSQL is an optional deployment target, not a guaranteed free hosted service. Do not use GitHub Pages for the private app. No paid services are required for local demonstration. Paid client installation, training and maintenance may be agreed separately. The toolkit is supplied under MIT; client data and logos are not included in that licence.
+
+## Public GitHub Pages demonstration
+
+The separate static demonstration in `pages/` is designed for prospective clients to explore the same core workflow with synthetic data: enquiry → quotation → accepted quote → invoice record → sample payment → stock alerts. It supports six industry presets, print-to-PDF and responsive layout. All state is temporary (in memory); it does not use the private application's database or send messages. Never enter real customer data. The private application still requires a Node.js runtime and database.
+
+[Open the public demo when Pages is enabled](https://collins-muchiri.github.io/kamama-sme-business-automation-toolkit/).
+
+For the repository owner: Settings → Pages → Build and deployment → Source → GitHub Actions. Run the **Deploy interactive demo to Pages** workflow from the Actions tab after enabling Pages. Only the four application files and .nojekyll are uploaded. No databases, credentials, environment files, or private application files are deployed.
